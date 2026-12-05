@@ -7,8 +7,8 @@
 
 - 市场: us
 - 日程: 美股周二至周六 05:20 Asia/Shanghai（美东常规收盘之后，EST 与 EDT 都已收盘）
-- as-of session: 2026-12-03（get_effective_trading_date）
-- bar date: 2026-12-03
+- as-of session: 2026-12-04（get_effective_trading_date）
+- bar date: 2026-12-04
 - 货币: USD（只用该上市地价格，不把 HKD/USD/CNY 互相换算）
 - 流动性门槛: 收盘 ≥ 5.0 USD；20 日均成交额 ≥ 5000000.0 USD；最近 20 个交易日里至少 15 日有有效收盘和正成交额
 - 显示上限（不是头寸单位）: 单市场 4 / 紧密组 6 / 松散组 10 / 单方向 12。双重上市按一家公司计。
@@ -31,6 +31,6 @@
 
 | 代号 | 名称 | 货币 | 收盘 | N | 2N止损 | 事件 | S1开仓 | 趋势 | MA100 | 延伸N | 放量 | 公司 | 紧密组 | 松散组 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| CSCO | Cisco Systems Inc. | USD | 109.06 USD | 4.4285 USD | 100.20 USD | S1 Close 今日首破 | 是 | 否 | 上 | 1.50 | 是 | CSCO | us_software | technology |
+| CSCO | Cisco Systems Inc. | USD | 109.46 USD | 4.1415 USD | 101.18 USD | S1 Close 前一交易日首破 | 否 | 否 | 上 | -0.50 | 是 | CSCO | us_software | technology |
 
 本筛选不读取、不写回 STOCK_LIST、工作台或 HSI_HOLDINGS，也不使用模拟权益作为账本。
