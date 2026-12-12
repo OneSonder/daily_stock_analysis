@@ -7,8 +7,8 @@
 
 - 市场: hk
 - 日程: 港股工作日 16:20 Asia/Shanghai（16:08–16:10 收市竞价之后）
-- as-of session: 2026-12-10（get_effective_trading_date）
-- bar date: 2026-12-10
+- as-of session: 2026-12-11（get_effective_trading_date）
+- bar date: 2026-12-11
 - 货币: HKD（只用该上市地价格，不把 HKD/USD/CNY 互相换算）
 - 流动性门槛: 收盘 ≥ 1.0 HKD；20 日均成交额 ≥ 20000000.0 HKD；最近 20 个交易日里至少 15 日有有效收盘和正成交额
 - 显示上限（不是头寸单位）: 单市场 4 / 紧密组 6 / 松散组 10 / 单方向 12。双重上市按一家公司计。
