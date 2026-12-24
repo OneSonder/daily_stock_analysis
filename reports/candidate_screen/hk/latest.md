@@ -7,8 +7,8 @@
 
 - 市场: hk
 - 日程: 港股工作日 16:20 Asia/Shanghai（16:08–16:10 收市竞价之后）
-- as-of session: 2026-12-23（get_effective_trading_date）
-- bar date: 2026-12-23
+- as-of session: 2026-12-24（get_effective_trading_date）
+- bar date: 2026-12-24
 - 货币: HKD（只用该上市地价格，不把 HKD/USD/CNY 互相换算）
 - 流动性门槛: 收盘 ≥ 1.0 HKD；20 日均成交额 ≥ 20000000.0 HKD；最近 20 个交易日里至少 15 日有有效收盘和正成交额
 - 显示上限（不是头寸单位）: 单市场 4 / 紧密组 6 / 松散组 10 / 单方向 12。双重上市按一家公司计。
@@ -31,8 +31,7 @@
 
 | 代号 | 名称 | 货币 | 收盘 | N | 2N止损 | 事件 | S1开仓 | 趋势 | MA100 | 延伸N | 放量 | 公司 | 紧密组 | 松散组 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0267.HK | 中信股份 | HKD | 13.23 HKD | 0.2625 HKD | 12.70 HKD | S2 Close 前一交易日首破 | 否 | 否 | 上 | 0.53 | 是 | 0267.HK | solo:0267.HK | solo:0267.HK |
-| 1193.HK | 華潤燃氣 | HKD | 16.49 HKD | 0.3585 HKD | 15.77 HKD | S1 Close 今日首破 | 是 | 否 | 上 | 0.31 | 是 | 1193.HK | hk_energy | energy |
-| 1398.HK | 工商銀行 | HKD | 7.93 HKD | 0.1900 HKD | 7.55 HKD | S1 Close 今日首破 | 否 | 否 | 上 | 0.63 | 是 | 1398.HK | hk_banks | financials |
+| 1398.HK | 工商銀行 | HKD | 8.01 HKD | 0.1827 HKD | 7.64 HKD | S1 Close 前一交易日首破 | 否 | 否 | 上 | -0.11 | 是 | 1398.HK | hk_banks | financials |
+| 1193.HK | 華潤燃氣 | HKD | 16.33 HKD | 0.3605 HKD | 15.61 HKD | S1 Close 前一交易日首破 | 是 | 否 | 上 | 0.17 | 是 | 1193.HK | hk_energy | energy |
 
 本筛选不读取、不写回 STOCK_LIST、工作台或 HSI_HOLDINGS，也不使用模拟权益作为账本。
