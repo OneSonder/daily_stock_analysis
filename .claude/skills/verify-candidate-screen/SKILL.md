@@ -17,7 +17,7 @@ description: Verify the Phase 1 US+HK close-first candidate screen. Use when che
 - 显示上限 4 / 6 / 10 / 12。双重上市算一家公司。
 - 港元和美元各自比较，不换算。
 - 不写 `STOCK_LIST`、工作台、`HSI_HOLDINGS`，不用 `MONITOR_SIM_EQUITY` 当账本。
-- 定时是上海时间港股工作日 16:20、美股周二至周六 05:20。不是 18:00，也不是旧的 15:00 恒指 cron。
+- GitHub Actions 定时已关闭；原计划是上海时间港股工作日 16:20、美股周二至周六 05:20。手动 `workflow_dispatch` 仍可用。不是 18:00，也不是旧的 15:00 恒指 cron。
 
 ## 命令
 

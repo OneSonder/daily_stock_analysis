@@ -7,8 +7,8 @@ Rules-only Yahoo scan. The main take is the close-first S1/S2 trend first-break 
 | Item | Value |
 | --- | --- |
 | Universes | Hang Seng constituents (`HSI_STOCKS`) and `US_TOP`. Not `HK_ALL`, not an open US universe, not A-shares, gold, bronze, or BTC. |
-| HK schedule | 16:20 Asia/Shanghai, Monday–Friday. UTC cron `20 8 * * 1-5`. After the 16:08–16:10 closing auction. |
-| US schedule | 05:20 Asia/Shanghai, Tuesday–Saturday. UTC cron `20 21 * * 1-5`. After the regular close in both EST and EDT. Saturday 28 Nov 2026 still stamps Friday 27 Nov (early close). |
+| HK schedule | Disabled. Former time: 16:20 Asia/Shanghai, Monday–Friday. UTC cron `20 8 * * 1-5`. Run manually with `workflow_dispatch` (`market=hk`). |
+| US schedule | Disabled. Former time: 05:20 Asia/Shanghai, Tuesday–Saturday. UTC cron `20 21 * * 1-5`. Run manually with `workflow_dispatch` (`market=us`). |
 | Stable artifacts | `reports/candidate_screen/hk/latest.md` and `reports/candidate_screen/us/latest.md`. The same run also writes `reports/candidate_screen/<market>/<as-of>.md`. After a successful GitHub Actions run, those markdown files are also committed on branch `mine` (public raw URLs below). Actions artifacts remain as backup: `candidate-screen-hk`, `candidate-screen-us`. |
 | HK floors | Last close ≥ HK$1. 20-day average turnover ≥ HK$20,000,000. Native HKD. |
 | US floors | Last close ≥ US$5. 20-day average dollar volume ≥ US$5,000,000. Native USD. |
@@ -31,12 +31,12 @@ Floors live in one module, `src/services/candidate_screen_policy.py`. The screen
 
 ## 股票池与时间
 
-| 市场 | 池 | 上海时间 | UTC cron |
+| 市场 | 池 | 原计划上海时间 | 原 UTC cron |
 | --- | --- | --- | --- |
 | 港股 | 恒指成分 | 工作日 16:20 | `20 8 * * 1-5` |
 | 美股 | `US_TOP` | 周二至周六 05:20 | `20 21 * * 1-5` |
 
-不用 README 的 18:00 任务，也不用旧的 15:00 恒指 cron。工作流：`.github/workflows/candidate_screen.yml`，检出 `mine`。
+GitHub Actions 定时已关闭；需要时用 `workflow_dispatch` 手动跑。不用 README 的 18:00 任务，也不用旧的 15:00 恒指 cron。工作流：`.github/workflows/candidate_screen.yml`，检出 `mine`。
 
 `HK_ALL` 不是每日池。需要卫生刷新时另跑 `python scripts/generate_hk_universe.py`，不要把它接进这个定时任务。
 
@@ -84,7 +84,7 @@ N 是 20 日 ATR。2N 止损 = 收盘 − 2N。两者都只打印价格。
 - https://raw.githubusercontent.com/OneSonder/daily_stock_analysis/mine/reports/candidate_screen/hk/YYYY-MM-DD.md
 - https://raw.githubusercontent.com/OneSonder/daily_stock_analysis/mine/reports/candidate_screen/us/YYYY-MM-DD.md
 
-若 `latest.md` 不存在、404、或文件内 as-of 日期未更新到预期交易日，表示该次 take 未落地（筛选失败关闭、工作流未跑、或 GitHub 未触发 schedule）。仍以工作流运行记录与 artifact 作为核对备份。
+若 `latest.md` 不存在、404、或文件内 as-of 日期未更新到预期交易日，表示该次 take 未落地（筛选失败关闭，或工作流未手动触发）。仍以工作流运行记录与 artifact 作为核对备份。
 
 仅 `reports/candidate_screen/{hk,us}/*.md` 会由工作流提交；其余 `reports/` 仍被 gitignore。
 

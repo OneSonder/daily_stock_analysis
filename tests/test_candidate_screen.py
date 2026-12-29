@@ -9,6 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pandas as pd
+import yaml
 
 from src.core.trading_calendar import get_effective_trading_date
 from src.services.candidate_screen import (
@@ -472,7 +473,12 @@ def test_missing_print_writes_no_artifact(monkeypatch, tmp_path):
 
 
 def test_schedule_and_workflow_do_not_use_the_old_jobs():
-    workflow = (_ROOT / ".github" / "workflows" / "candidate_screen.yml").read_text(encoding="utf-8")
+    workflow_path = _ROOT / ".github" / "workflows" / "candidate_screen.yml"
+    workflow = workflow_path.read_text(encoding="utf-8")
+    parsed = yaml.safe_load(workflow)
+    triggers = parsed.get("on", parsed.get(True, {}))
+    assert "schedule" not in triggers
+    assert "workflow_dispatch" in triggers
     assert HK_SCREEN_CRON_UTC in workflow
     assert US_SCREEN_CRON_UTC in workflow
     for retired in ("0 7 * * 1-5", "0 10 * * 1-5", "0 18 * * 1-5"):

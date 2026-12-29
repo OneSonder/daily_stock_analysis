@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 <!-- 新条目格式：- [类型] 描述（类型取值：新功能/改进/修复/文档/测试/chore）-->
 <!-- 每条独立一行追加到本段末尾，无需分类标题，合并时冲突最小 -->
+- [chore] 关闭仓库内全部 GitHub Actions 定时触发（候选筛选 HK/US cron、Stale Issues）；手动 `workflow_dispatch` 仍可用。需推送到默认分支 `mine` 后生效。
 - [修复] 候选筛选与每日监控：大盘指数趋势缺失或不可算时失败关闭，不再把 `None` 当作放行；缺数日 banner 显示「趋势数据不足」而非「趋势未过」。
 - [改进] Phase 1 候选报告主名单表增加 S1开仓/趋势/MA100/延伸N/放量 事实列；指数与成分股同窗一次拉取以降低单独失败率。
 - [改进] 每日候选筛选成功后把工作流产出的 `reports/candidate_screen/{hk,us}/*.md` 提交到 `mine`，支持 raw 公开读取；保留 Actions artifact 备份；见 `docs/candidate-screen.md`。

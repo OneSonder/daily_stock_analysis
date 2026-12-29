@@ -1,12 +1,13 @@
 name: US+HK Candidate Screen
 
 # Rules-only Yahoo scan. Not the README 18:00 job and not the old 15:00 HSI cron.
-# HK: 16:20 Asia/Shanghai, Monday-Friday (after the 16:08-16:10 closing auction).
-# US: 05:20 Asia/Shanghai, Tuesday-Saturday (after the regular close in both EST and EDT).
+# Schedules disabled. Manual runs via workflow_dispatch still work.
+# Former HK cron: 16:20 Asia/Shanghai, Monday-Friday (`20 8 * * 1-5`).
+# Former US cron: 05:20 Asia/Shanghai, Tuesday-Saturday (`20 21 * * 1-5`).
 on:
-  schedule:
-    - cron: '20 8 * * 1-5'
-    - cron: '20 21 * * 1-5'
+  # schedule:
+  #   - cron: '20 8 * * 1-5'
+  #   - cron: '20 21 * * 1-5'
   workflow_dispatch:
     inputs:
       market:
