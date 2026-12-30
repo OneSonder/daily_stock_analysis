@@ -5,9 +5,6 @@ name: US+HK Candidate Screen
 # Former HK cron: 16:20 Asia/Shanghai, Monday-Friday (`20 8 * * 1-5`).
 # Former US cron: 05:20 Asia/Shanghai, Tuesday-Saturday (`20 21 * * 1-5`).
 on:
-  # schedule:
-  #   - cron: '20 8 * * 1-5'
-  #   - cron: '20 21 * * 1-5'
   workflow_dispatch:
     inputs:
       market:
